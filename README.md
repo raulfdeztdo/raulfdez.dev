@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Astro](https://img.shields.io/badge/Astro-4.4-FF3E00?style=flat-square&logo=astro&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-7-FF3E00?style=flat-square&logo=astro&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178C6?style=flat-square&logo=typescript&logoColor=white)
 [![Netlify Status](https://api.netlify.com/api/v1/badges/52699236-271a-4739-a4fd-fa7dc22ac1d0/deploy-status)](https://app.netlify.com/projects/raulfdeztdo/deploys)
@@ -50,7 +50,7 @@ Basado en la plantilla [midudev/porfolio.dev](https://github.com/midudev/porfoli
 
 ### Requisitos
 
-- Node.js 18 o superior
+- Node.js 24
 - npm 9 o superior
 
 ```bash
@@ -115,8 +115,9 @@ raulfdez.dev/
 │       └── components.astro   # Catálogo de componentes (/components/)
 ├── astro.config.mjs           # i18n routing, site URL, integraciones
 ├── tailwind.config.mjs        # darkMode: 'class'
+├── postcss.config.mjs         # Tailwind + autoprefixer
 ├── tsconfig.json              # strict, path alias @/
-├── netlify.toml               # Build config Node 18, SPA redirects
+├── netlify.toml               # Build config Node 24, SPA redirects
 └── package.json
 ```
 

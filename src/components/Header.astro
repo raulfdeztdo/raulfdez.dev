@@ -109,8 +109,15 @@ const navItems = [
 <style>
   nav {
     animation: nav-shadown 1s linear both;
-    animation-timeline: scroll();
-    animation-range: 0 100px;
+  }
+
+  /* Kept apart: the CSS minifier merges animation-timeline into the animation
+     shorthand, which browsers reject, and the whole animation is lost. */
+  @supports (animation-timeline: scroll()) {
+    nav {
+      animation-timeline: scroll();
+      animation-range: 0 100px;
+    }
   }
 
   nav {
