@@ -16,7 +16,7 @@
 | CSS | Tailwind CSS (darkMode: `class`) | `package.json` → `"tailwindcss"` — **Usa v3.x con JS config** (`tailwind.config.mjs`). Ignorar referencias a v4.1+ (CSS-first, `@theme`) del skill `tailwind-css-patterns`. |
 | Font | Onest Variable (@fontsource) | `package.json` → `"@fontsource-variable/onest"` |
 | Package manager | npm | — |
-| Runtime | Node.js 18 | `netlify.toml` → `NODE_VERSION` |
+| Runtime | Node.js 24 | `netlify.toml` → `NODE_VERSION` |
 | Deploy | Netlify (Git CI) | — |
 
 ## Commands
@@ -39,8 +39,9 @@ src/
 public/               → .webp (companies/, projects/, me.webp, raulfdez.webp)
 astro.config.mjs      → i18n routing, site URL, integrations
 tailwind.config.mjs   → darkMode 'class'
+postcss.config.mjs    → Tailwind + autoprefixer (sin integración de Astro)
 tsconfig.json         → strict, @/* → src/*
-netlify.toml          → Node 18, SPA redirect /* → /
+netlify.toml          → Node 24, SPA redirect /* → /
 ```
 
 **Path alias:** `@/` = `src/` (ej: `import Layout from "@/layouts/Layout.astro"`)
@@ -49,7 +50,7 @@ netlify.toml          → Node 18, SPA redirect /* → /
 
 | Componente | Cliente JS |
 |-----------|------------|
-| **Layout** — `<head>`, fuente, radial gradient bg, ViewTransitions, global CSS | No |
+| **Layout** — `<head>`, fuente, radial gradient bg, ClientRouter, global CSS | No |
 | **Header** — Nav fixed (4 links), blur/shadow scroll, active tracking | IntersectionObserver |
 | **Hero** — Foto, badge "Available", greeting, descripción, social pills | No |
 | **Experience** — Timeline (5 items, `EXPERIENCE` array estático) | No |
@@ -80,7 +81,7 @@ Sistema custom sin librería externa:
 
 ## Estilo — Reglas
 - **Solo Tailwind** (class attributes). Nada de CSS externo.
-- `<style>` scoped solo para `@keyframes`. `<style is:global>` solo en Layout (fuentes, scroll, color-scheme).
+- `<style>` scoped solo para `@keyframes`. `<style is:global>` solo en Layout (directivas `@tailwind`, fuentes, scroll, color-scheme).
 - **Dark mode:** `dark:` prefix (ej: `dark:bg-gray-950 dark:text-white`)
 - **Acento:** yellow (`text-yellow-500` light, `dark:text-yellow-200` dark)
 - **Responsive:** mobile-first (`sm:`, `md:`, `lg:`)
@@ -138,5 +139,5 @@ Tipos: `feat | fix | docs | refactor | ci | chore | style | test | perf`
 
 ## Build & Deploy
 - `pnpm build` → `astro check` + `astro build` → `dist/` (estático)
-- Netlify: push a `main` → build automático con Node 18
+- Netlify: push a `main` → build automático con Node 24
 - Catch-all `/*` → `/index.html` (status 200, SPA fallback para View Transitions)

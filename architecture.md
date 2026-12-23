@@ -5,7 +5,7 @@ SPA estática bilingual (ES/EN) con Astro SSG + Tailwind + i18n custom. Desplega
 
 **Build time:** Astro lee `src/pages/*.astro` → renderiza componentes → i18n resuelve idioma según URL → `astro check` (type-check) → `astro build` → `dist/` (HTML/CSS/JS estático).
 
-**Runtime:** `dist/index.html` sirve como SPA. Netlify redirect `/*` → `/index.html`. ViewTransitions API maneja navegación cliente entre `/` y `/en/`. Tres islas JS: ThemeToggle, Header observer, LanguageSelector.
+**Runtime:** `dist/index.html` sirve como SPA. Netlify redirect `/*` → `/index.html`. ClientRouter maneja navegación cliente entre `/` y `/en/`. Tres islas JS: ThemeToggle, Header observer, LanguageSelector.
 
 ## Routing
 | URL | Archivo | Lang |
@@ -18,7 +18,7 @@ SPA estática bilingual (ES/EN) con Astro SSG + Tailwind + i18n custom. Desplega
 ## Árbol de dependencias
 ```
 Layout.astro
-├── @fontsource-variable/onest, ViewTransitions
+├── @fontsource-variable/onest, ClientRouter
 ├── Header.astro
 │   ├── LanguageSelector.astro
 │   └── ThemeToggle.astro → Sun, Moon, System icons

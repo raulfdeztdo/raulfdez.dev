@@ -3,7 +3,7 @@ import "@fontsource-variable/onest"
 
 import Header from "../components/Header.astro"
 import Footer from "../components/Footer.astro"
-import { ViewTransitions } from "astro:transitions"
+import { ClientRouter } from "astro:transitions"
 import { getLangFromUrl } from '../i18n/utils';
 
 interface Props {
@@ -61,7 +61,7 @@ const ogImage = new URL('/porfolio.webp', Astro.site);
       "image": "https://raulfdez.dev/raulfdez.webp"
     })} />
 
-    <ViewTransitions />
+    <ClientRouter />
   </head>
 
   <body class="relative text-black bg-stone-300 dark:bg-gray-950 dark:text-white">
@@ -83,6 +83,10 @@ const ogImage = new URL('/porfolio.webp', Astro.site);
     </main>
     <Footer />
     <style is:global>
+      @tailwind base;
+      @tailwind components;
+      @tailwind utilities;
+
       :root {
         color-scheme: light dark;
       }
